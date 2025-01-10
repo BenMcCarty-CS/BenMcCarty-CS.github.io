@@ -1,52 +1,51 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-us">
     <head>
-        <title> Making Shit Work</title>
-    </head>
-
-    <body>
-        <h1>Heading</h1>
-        <h2>Decreasing in size from h1 - h6</h2>
-        <p>This is a paragraph</p>
-        <p>Some tags are empty like br</p>
-        <br>
-        <a href="https://www.youtube.com">This is a link it uses the format: a href="link here"</a>
-        <p>Images use the format img src="" alt="" width="" height=""</p>
-        <p>note: html is not case sensitive so P = p for tags, but use lowercase</p>
-        <p>attributes like href specifies the url of the page to go to</p>
-        <p>src specifies the relative url, path in drive, or the absolute url, link to website</p>
-        <p>alt attribute can be used for images to display text if image can't be displayed</p>
-        <p style="color:red;">style attribute can be used to add styles to an element</p>
-        <p title="I'm a tooltip">Titles can be added that display when hovered over</p>
-        <h1 style="font-size:60px;">Text can be styled with the style attribute from CSS</h1>
-        <pre>
-            Text can be 
-            Formatted
-            to not compress
-            with the pre tag
-        </pre>
-        <hr>
-        <p>The hr tag will add a horizontal line</p>
-        <h1>Styling</h1>
-        <p style="background-color:powderblue;">Using style="background-color:<i>color</i>"</p>
-        <h4 style="background-color:tomato;">This can be done line by line</h4>
-        <p style="background-color:black; color:white">Multiple styles can be applied to one line by separating with semicolons style="...;...;..."</p>
+        <title>Ben McCarty</title>
+        <link rel="icon" type="image/x-icon" href="favicon.jpg">
         <style>
-            .red-text {
-                color: red;
-                font-size: 24px;
+            body {
+                background-color: gainsboro;
+                color: darkslategray;
+            }
+
+            .orange {
+                color: orange
             }
         </style>
-        <hr>
-        <blockquote cite="https://www.w3schools.com/html/html_quotation_elements.asp">
-            The html blockquote elemennt defines a section that is quoted from another source
-        </blockquote>
-        <p>w3 schools <q>teaches various programming languagfes</q></p>
-        
-        <hr>
-
-        <h1>JAVASCRIPT</h1>
-        <p id="demo">js lets html content be dynamically changed</p>
-        <button type="button" onclick='document.getElementById("demo").innerHTML = "It&#39s over for you fuckers. I have a button now. Bow before my power peasants"'>Click Me!</button>
-    </body>
-</html>
+        <script>
+            function showCodingLanguages(){
+                document.getElementById("coding languages").innerHTML = "I know Java, Python, C, HTML, CSS, and JS!"
+            }
+            function showSpokenLanguages(){
+                document.getElementById("spoken languages").innerHTML = "And Spanish if you want to talk!"
+            }
+            function hideButton(button){
+                button.style.display = "none";
+            }
+        </script>
+        <noscript>Enable JavaScript for this web page to experience everything</noscript>
+    </head>
+    <body>
+        <h1>About Me:</h1>
+        <p>My name is Ben McCarty. I'm a computer science student at Colorado State University</p>
+        <img src="favicon.jpg" alt="my face" width="10%" height="auto">
+        <p>^ That's my face!</p>
+        <p>In my free time I love hanging out with whatever animals are near, building computers, and exercising</p>
+        <p>And my favorite color is <span class="orange">orange</span> which makes me sad because most people don't like it</p>
+        <p>Want to know what languages I know?</p>
+        <button type="button" onclick="showCodingLanguages(); showSpokenLanguages(); hideButton(this)">See Languages</button>
+        <p id="coding languages"></p>
+        <p id="spoken languages"></p>
+        <p>I taught myself HTML, CSS, and JS. So even if I don't know how to do something, it isn't an issue because I'll just learn how to do it.</p>
+        <p>Important classes I've taken:</p>
+        <ul>
+            <li>Computer Systems Foundations: I learned about a multitude of parts of computers. including networking, memory, and processing</li>
+            <li>Operating Systems: I learned about the connection between the physical and virtual parts of computers</li>
+            <li>Data Structures: This helped understand the uses of different ways to store data</li>
+            <li>Algorithms: This helped me understand the importance of efficient code</li>
+            <li>Software Development: I learned good coding practices and how to work in a shared codebase</li>
+        </ul>
+        <p>I am also a skilled computer technician. I had a CompTIA A+ certification and building and troubleshooting computers for friends and family.</p>
+    </body>    
+    </html>

@@ -1,13 +1,52 @@
 <!DOCTYPE html>
-<html lang = "en-US">
-  <head>
-    <title>ben's website</title>
-  </head>
-  <body>
-    <h1>gonna put stuff here</h1>
-    <p title = "this is a title example">hello world</p>
-    <a href="https:\\www.benmccarty-cs.github.io"> issa website</a>
-    <p>the link doesnt work, will fix later</p>
-    <img src = "https://www.w3schools.com/images/w3schools_green.jpg">
-  </body>
+<html lang="en-US">
+    <head>
+        <title> Making Shit Work</title>
+    </head>
+
+    <body>
+        <h1>Heading</h1>
+        <h2>Decreasing in size from h1 - h6</h2>
+        <p>This is a paragraph</p>
+        <p>Some tags are empty like br</p>
+        <br>
+        <a href="https://www.youtube.com">This is a link it uses the format: a href="link here"</a>
+        <p>Images use the format img src="" alt="" width="" height=""</p>
+        <p>note: html is not case sensitive so P = p for tags, but use lowercase</p>
+        <p>attributes like href specifies the url of the page to go to</p>
+        <p>src specifies the relative url, path in drive, or the absolute url, link to website</p>
+        <p>alt attribute can be used for images to display text if image can't be displayed</p>
+        <p style="color:red;">style attribute can be used to add styles to an element</p>
+        <p title="I'm a tooltip">Titles can be added that display when hovered over</p>
+        <h1 style="font-size:60px;">Text can be styled with the style attribute from CSS</h1>
+        <pre>
+            Text can be 
+            Formatted
+            to not compress
+            with the pre tag
+        </pre>
+        <hr>
+        <p>The hr tag will add a horizontal line</p>
+        <h1>Styling</h1>
+        <p style="background-color:powderblue;">Using style="background-color:<i>color</i>"</p>
+        <h4 style="background-color:tomato;">This can be done line by line</h4>
+        <p style="background-color:black; color:white">Multiple styles can be applied to one line by separating with semicolons style="...;...;..."</p>
+        <style>
+            .red-text {
+                color: red;
+                font-size: 24px;
+            }
+        </style>
+        <hr>
+        <blockquote cite="https://www.w3schools.com/html/html_quotation_elements.asp">
+            The html blockquote elemennt defines a section that is quoted from another source
+        </blockquote>
+        <p>w3 schools <q>teaches various programming languagfes</q></p>
+        
+        <hr>
+
+        <h1>JAVASCRIPT</h1>
+        <p id="demo">js lets html content be dynamically changed</p>
+        <button type="button" onclick='document.getElementById("demo").innerHTML = "It&#39s over for you fuckers. I have a button now. Bow before my power peasants"'>Click Me!</button>
+    </body>
 </html>

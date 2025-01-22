@@ -58,7 +58,43 @@
         <button type="button" onclick='document.getElementById("demo").innerHTML = "It&#39s over for you fuckers. I have a button now. Bow before my power peasants"'>Click Me!</button>
     
         <hr>
+        <iframe title="youtube???" src="index.html" height="200" width="200" style="border:2px solid red"></iframe>
+        <p>The iframe tag allows a website to be displayed in a box inside of another website</p>
 
+        <hr>
+        <h3>Classes</h3>
+        <p>Classes are defined inside of style tags</p>
+        <i>Syntax:</i>
+        <pre>
+&lt;style&gt;
+    .className {
+        property: value;
+        property: value;
+    }
+&lt;/style&gt;
+        </pre>
+        <p>Class names are case sensitive</p>
+        <p>Usage works by putting class="className" inside of the tag</p>
+        <p>It is very useful when used on divs. It will format everything inside of the div</p>
+        <p>Multiple classes can be applied per element with: class="class1 class2"</p>
+        <p>Classes can be used in javascript with the getElementsByClassName("className") function</p>
         
+        <hr>
+        <h3>Ids</h3>
+        <p>The id attribute is a unique id for an html element, and must be unique within a document</p>
+        <i>Syntax</i>
+        <pre>
+&lt;style&gt;
+&#35;idName {
+    attribute: value;
+    attribute: value;
+}
+&lt;/style&gt;
+        </pre>
+        <p>Ids are used by putting id="idName" inside of the tag</p>
+        <p>The difference between ids and classes are that classes can be used on multiple elements</p>
+        <p>A fun usecase for ids is to use them as links and bookmarks</p>
+        <p>By using &lt;a href="idName"&gt; It can scroll to a specific element in the same page</p>
+        <p>Or by using &lt;a href="html_demo.otherPage&#35;idName"&gt; an element on a different page will be accessed</p>
     </body>
 </html>

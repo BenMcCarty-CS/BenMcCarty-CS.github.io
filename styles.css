@@ -1,0 +1,26 @@
+body {
+    background-color: oldlace;
+    color: darkslategray;
+    font: Georgia;
+}
+
+div.centered {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orange {
+    background-color: orange;
+}
+
+.rounded-image {
+    border-radius: 15px;
+}
+
+.headshot {
+    width: 10%;
+    height: auto;
+}
+

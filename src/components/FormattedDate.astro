@@ -1,0 +1,18 @@
+---
+import { SITE } from '../site.config';
+
+interface Props {
+  date: Date;
+  /** 'short' → Dec 2026, 'long' → December 15, 2026 */
+  format?: 'short' | 'long';
+}
+
+const { date, format = 'long' } = Astro.props;
+
+const options: Intl.DateTimeFormatOptions =
+  format === 'short'
+    ? { year: 'numeric', month: 'short', timeZone: 'UTC' }
+    : { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' };
+---
+
+<time datetime={date.toISOString()}>{date.toLocaleDateString(SITE.locale, options)}</time>

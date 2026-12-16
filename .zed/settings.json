@@ -1,0 +1,17 @@
+// Project settings for the Zed editor (https://zed.dev/docs/configuring-zed).
+// Indentation, line endings and trailing whitespace come from .editorconfig,
+// which Zed reads automatically. Formatting rules come from .prettierrc.json.
+{
+  "format_on_save": "on",
+  "languages": {
+    "Astro": {
+      // Use the project's Prettier + prettier-plugin-astro, the same setup
+      // `npm run format` and CI use, so the editor and CI never disagree.
+      "formatter": "prettier",
+      "prettier": {
+        "allowed": true,
+        "plugins": ["prettier-plugin-astro"]
+      }
+    }
+  }
+}

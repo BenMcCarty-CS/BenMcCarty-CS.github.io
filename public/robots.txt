@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benmccarty.tech/sitemap-index.xml

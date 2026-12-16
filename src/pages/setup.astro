@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import PageHeading from '../components/PageHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PAGES } from '../site.config';
+import { getSetup } from '../utils/content';
+
+const machines = await Promise.all(
+  (await getSetup()).map(async (machine) => ({ machine, ...(await render(machine)) })),
+);
+---
+
+<BaseLayout title="Setup" description={PAGES.setup.intro}>
+  <PageHeading title="setup" intro={PAGES.setup.intro} />
+  <div class="machines">
+    {machines.map(({ machine, Content }) => {
+      const { name, kind, image, imageAlt, specs } = machine.data;
+      return (
+        <section class="machine" aria-labelledby={`machine-${machine.id}`}>
+          <div class="window-bar mono" aria-hidden="true">
+            <span class="dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span class="muted">{kind}</span>
+          </div>
+          <div class="body">
+            {image && <Image src={image} alt={imageAlt ?? ''} class="photo" widths={[480, 960]} />}
+            <h2 id={`machine-${machine.id}`} class="name">
+              {name}
+            </h2>
+            {specs.length > 0 && (
+              <dl class="specs mono">
+                {specs.map(({ label, value }) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div class="prose notes">
+              <Content />
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .machines {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .machine {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+
+  /* Faux terminal title bar. */
+  .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .photo {
+    border-radius: var(--radius);
+  }
+
+  .name {
+    color: var(--accent);
+    font-size: 1.125rem;
+  }
+
+  /* neofetch-style spec list */
+  .specs {
+    display: grid;
+    gap: var(--space-1);
+    font-size: 0.875rem;
+  }
+
+  .specs div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--space-4);
+  }
+
+  dt {
+    color: var(--accent-secondary);
+    font-weight: 600;
+  }
+
+  dt::after {
+    content: ':';
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .notes {
+    font-size: 0.9375rem;
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--border);
+  }
+</style>

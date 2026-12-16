@@ -1,0 +1,39 @@
+---
+/** Page title styled as a shell path (e.g. "~/projects") with an optional intro line. */
+interface Props {
+  title: string;
+  intro?: string;
+  /** Show the "~/" path prefix. Defaults to true. */
+  path?: boolean;
+}
+
+const { title, intro, path = true } = Astro.props;
+---
+
+<header class="page-heading">
+  <h1>
+    {path && (
+      <span class="prefix" aria-hidden="true">
+        ~/
+      </span>
+    )}
+    {title}
+  </h1>
+  {intro && <p class="muted">{intro}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-heading {
+    margin-bottom: var(--space-12);
+  }
+
+  .prefix {
+    color: var(--accent);
+  }
+
+  p {
+    margin-top: var(--space-3);
+    max-width: var(--prose-width);
+  }
+</style>

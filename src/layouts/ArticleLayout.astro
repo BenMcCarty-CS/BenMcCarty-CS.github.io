@@ -1,0 +1,52 @@
+---
+/** Shared layout for blog posts and project write-ups. */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Where the back link points, e.g. '/blog/'. */
+  backHref: string;
+  backLabel: string;
+}
+
+const { title, description, backHref, backLabel } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} type="article">
+  <article>
+    <a class="back mono" href={backHref}>
+      <span aria-hidden="true">cd ..</span>
+      <span class="visually-hidden">Back to {backLabel}</span>
+    </a>
+    <header class="article-header">
+      <h1>{title}</h1>
+      <slot name="meta" />
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-8);
+    font-size: 0.875rem;
+    text-decoration: none;
+  }
+
+  .back::before {
+    content: '← ';
+  }
+
+  .article-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px dashed var(--border);
+  }
+</style>

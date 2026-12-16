@@ -1,0 +1,29 @@
+---
+import PageHeading from '../../components/PageHeading.astro';
+import PostListItem from '../../components/PostListItem.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PAGES } from '../../site.config';
+import { getPosts } from '../../utils/content';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description={PAGES.blog.intro}>
+  <PageHeading title="blog" intro={PAGES.blog.intro}>
+    <p class="rss mono">
+      <a href="/rss.xml">rss.xml</a>
+    </p>
+  </PageHeading>
+  {posts.length > 0 ? (
+    posts.map((post) => <PostListItem post={post} />)
+  ) : (
+    <p class="muted">{PAGES.blog.empty}</p>
+  )}
+</BaseLayout>
+
+<style>
+  .rss {
+    margin-top: var(--space-3);
+    font-size: 0.8125rem;
+  }
+</style>

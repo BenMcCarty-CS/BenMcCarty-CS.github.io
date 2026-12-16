@@ -1,5 +1,5 @@
 ---
-name: 'TODO: desktop name/model'
+name: 'The Argo (4 I think?)'
 kind: desktop
 order: 2
 # image: ./desktop.jpg   # put the photo next to this file

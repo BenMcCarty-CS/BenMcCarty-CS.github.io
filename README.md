@@ -33,10 +33,11 @@ npm run dev        # http://localhost:4321
 src/
 ├── site.config.ts          # Site title, tagline, nav tabs, social links, page intros
 ├── content.config.ts       # Schemas for blog / projects / setup (validated at build)
+├── assets/
 ├── content/
-│   ├── blog/               # One Markdown file per post      → /blog/<file-name>/
-│   ├── projects/           # One Markdown file per project   → /projects/<file-name>/
-│   └── setup/              # One Markdown file per machine   → /setup/
+│   ├── blog/               # One Markdown file and one jpg per post      → /blog/<file-name>/
+│   ├── projects/           # One Markdown file and one jpg per project   → /projects/<file-name>/
+│   └── setup/              # One Markdown file and one jpg per machine   → /setup/
 ├── data/about/
 │   ├── bio.md              # About-page bio (Markdown)
 │   └── index.ts            # Education, experience, skills (typed lists)

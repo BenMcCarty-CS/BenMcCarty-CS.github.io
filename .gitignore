@@ -18,3 +18,8 @@ Thumbs.db
 .vscode/
 .idea/
 .zed
+
+# examples
+src/content/blog/example-blog.md
+src/content/projects/example-project-1.md
+src/content/project/example-project-2.md

@@ -58,6 +58,12 @@ public/                     # Copied as-is: CNAME, favicon, robots.txt, resume.p
 
 Frontmatter is validated against `src/content.config.ts`, so a typo or missing field fails the build with a clear error instead of shipping a broken page.
 
+## Dependency notes
+
+`package.json` has an `overrides` block that forces `css-what` ≥ 8.1.0 and `css-select` 7. They're pulled in by `svgo` (Astro's SVG optimizer), whose own pin still allows a `css-what` version with known advisories. Once a newer `svgo` or Astro ships with the patched version, delete the `overrides` block, run `npm install`, and check that `npm audit` is still clean.
+
+Never run `npm audit fix --force` here: it "fixes" this by downgrading Astro by two major versions.
+
 ## Deploying to GitHub Pages with benmccarty.tech
 
 0. (Recommended) Verify the domain on your GitHub account first — **Settings (your profile) → Pages → Add a domain** — which prevents domain-takeover attacks.

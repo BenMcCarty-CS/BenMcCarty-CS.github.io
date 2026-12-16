@@ -6,6 +6,9 @@ on:
         branches: [main]
     workflow_dispatch:
 
+env:
+    ASTRO_TELEMETRY_DISABLED: 1
+
 permissions:
     contents: read
     pages: write

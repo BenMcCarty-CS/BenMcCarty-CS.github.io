@@ -9,11 +9,11 @@ import ThemeScript from '../components/ThemeScript.astro';
 import { SITE } from '../site.config';
 
 interface Props {
-  /** Page title; omit on the home page to use just the site title. */
-  title?: string;
-  description?: string;
-  /** Open Graph type. */
-  type?: 'website' | 'article';
+    /** Page title; omit on the home page to use just the site title. */
+    title?: string;
+    description?: string;
+    /** Open Graph type. */
+    type?: 'website' | 'article';
 }
 
 const { title, description = SITE.description, type = 'website' } = Astro.props;
@@ -24,62 +24,62 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <ThemeScript />
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <ThemeScript />
 
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={SITE.author} />
-    <link rel="canonical" href={canonical} />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <meta name="author" content={SITE.author} />
+        <link rel="canonical" href={canonical} />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 
-    <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
 
-    <!-- Open Graph / link previews -->
-    <meta property="og:type" content={type} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={SITE.title} />
-    <meta name="twitter:card" content="summary" />
+        <!-- Open Graph / link previews -->
+        <meta property="og:type" content={type} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content={SITE.title} />
+        <meta name="twitter:card" content="summary" />
 
-    <meta name="generator" content={Astro.generator} />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">
-      Skip to content
-    </a>
-    <Header />
-    <main id="main" class="container">
-      <slot />
-    </main>
-    <Footer />
-  </body>
+        <meta name="generator" content={Astro.generator} />
+    </head>
+    <body>
+        <a class="skip-link" href="#main">
+            Skip to content
+        </a>
+        <Header />
+        <main id="main" class="container">
+            <slot />
+        </main>
+        <Footer />
+    </body>
 </html>
 
 <style>
-  main {
-    padding-block: var(--space-16);
-  }
+    main {
+        padding-block: var(--space-16);
+    }
 
-  .skip-link {
-    position: absolute;
-    left: var(--space-4);
-    top: -100%;
-    z-index: 10;
-    padding: var(--space-2) var(--space-4);
-    background: var(--accent);
-    color: var(--bg);
-    font-family: var(--font-mono);
-  }
+    .skip-link {
+        position: absolute;
+        left: var(--space-4);
+        top: -100%;
+        z-index: 10;
+        padding: var(--space-2) var(--space-4);
+        background: var(--accent);
+        color: var(--bg);
+        font-family: var(--font-mono);
+    }
 
-  .skip-link:focus {
-    top: var(--space-4);
-  }
+    .skip-link:focus {
+        top: var(--space-4);
+    }
 </style>

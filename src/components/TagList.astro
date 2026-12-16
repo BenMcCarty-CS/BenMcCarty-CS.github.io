@@ -1,35 +1,35 @@
 ---
 interface Props {
-  tags: string[];
-  label?: string;
+    tags: string[];
+    label?: string;
 }
 
 const { tags, label = 'Tags' } = Astro.props;
 ---
 
 {tags.length > 0 && (
-  <ul class="tags" aria-label={label}>
-    {tags.map((tag) => (
-      <li>{tag}</li>
-    ))}
-  </ul>
+    <ul class="tags" aria-label={label}>
+        {tags.map((tag) => (
+            <li>{tag}</li>
+        ))}
+    </ul>
 )}
 
 <style>
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+    }
 
-  li {
-    padding: 0.125rem 0.5rem;
-    border-radius: 999px;
-    background: var(--accent-muted);
-    color: var(--accent);
-  }
+    li {
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+        background: var(--accent-muted);
+        color: var(--accent);
+    }
 </style>

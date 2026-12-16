@@ -71,9 +71,9 @@ Never run `npm audit fix --force` here: it "fixes" this by downgrading Astro by 
 2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Under **Settings → Pages → Custom domain**, enter `benmccarty.tech` and save. This repo setting is what sets the domain: GitHub ignores `public/CNAME` when deploying through Actions (the file is kept only as a fallback for branch-based deploys).
 4. At your domain registrar, add DNS records for the apex domain:
-   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - (optional) `AAAA` records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` record for `www` → `benmccarty-cs.github.io`
+    - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+    - (optional) `AAAA` records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+    - `CNAME` record for `www` → `benmccarty-cs.github.io`
 5. Once DNS resolves, tick **Enforce HTTPS** in the Pages settings.
 
 Every push to `main` then runs `.github/workflows/deploy.yml` (format check → type check → build → publish). Pull requests run the same checks via `ci.yml` without deploying.

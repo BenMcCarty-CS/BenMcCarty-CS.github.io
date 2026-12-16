@@ -6,8 +6,8 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getProjects } from '../../utils/content';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+    const projects = await getProjects();
+    return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
@@ -16,57 +16,57 @@ const { Content } = await render(project);
 ---
 
 <ArticleLayout title={title} description={description} backHref="/projects/" backLabel="projects">
-  <div slot="meta" class="meta">
-    <p class="muted">{description}</p>
-    <div class="row mono muted">
-      {kind && <span>#{kind}</span>}
-      {date && <FormattedDate date={date} format="short" />}
+    <div slot="meta" class="meta">
+        <p class="muted">{description}</p>
+        <div class="row mono muted">
+            {kind && <span>#{kind}</span>}
+            {date && <FormattedDate date={date} format="short" />}
+        </div>
+        <TagList tags={tech} label="Technologies" />
+        {(repo || demo) && (
+            <ul class="links mono">
+                {repo && (
+                    <li>
+                        <a href={repo} target="_blank" rel="noopener noreferrer">
+                            source
+                        </a>
+                    </li>
+                )}
+                {demo && (
+                    <li>
+                        <a href={demo} target="_blank" rel="noopener noreferrer">
+                            demo
+                        </a>
+                    </li>
+                )}
+            </ul>
+        )}
     </div>
-    <TagList tags={tech} label="Technologies" />
-    {(repo || demo) && (
-      <ul class="links mono">
-        {repo && (
-          <li>
-            <a href={repo} target="_blank" rel="noopener noreferrer">
-              source
-            </a>
-          </li>
-        )}
-        {demo && (
-          <li>
-            <a href={demo} target="_blank" rel="noopener noreferrer">
-              demo
-            </a>
-          </li>
-        )}
-      </ul>
-    )}
-  </div>
-  <Content />
+    <Content />
 </ArticleLayout>
 
 <style>
-  .meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
+    .meta {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+    }
 
-  .row {
-    display: flex;
-    gap: var(--space-4);
-    font-size: 0.875rem;
-  }
+    .row {
+        display: flex;
+        gap: var(--space-4);
+        font-size: 0.875rem;
+    }
 
-  .links {
-    display: flex;
-    gap: var(--space-6);
-    padding: 0;
-    list-style: none;
-    font-size: 0.9375rem;
-  }
+    .links {
+        display: flex;
+        gap: var(--space-6);
+        padding: 0;
+        list-style: none;
+        font-size: 0.9375rem;
+    }
 
-  .links a::before {
-    content: '→ ';
-  }
+    .links a::before {
+        content: '→ ';
+    }
 </style>

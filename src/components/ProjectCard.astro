@@ -3,8 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import TagList from './TagList.astro';
 
 interface Props {
-  project: CollectionEntry<'projects'>;
-  headingLevel?: 'h2' | 'h3';
+    project: CollectionEntry<'projects'>;
+    headingLevel?: 'h2' | 'h3';
 }
 
 const { project, headingLevel: Heading = 'h3' } = Astro.props;
@@ -13,69 +13,69 @@ const href = `/projects/${project.id}/`;
 ---
 
 <article class="card">
-  <div class="meta mono">
-    {kind && <span class="kind">#{kind}</span>}
-    {draft && <span class="draft">draft</span>}
-  </div>
-  <Heading class="title">
-    <a href={href}>{title}</a>
-  </Heading>
-  <p class="muted">{description}</p>
-  <TagList tags={tech} label="Technologies" />
+    <div class="meta mono">
+        {kind && <span class="kind">#{kind}</span>}
+        {draft && <span class="draft">draft</span>}
+    </div>
+    <Heading class="title">
+        <a href={href}>{title}</a>
+    </Heading>
+    <p class="muted">{description}</p>
+    <TagList tags={tech} label="Technologies" />
 </article>
 
 <style>
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    height: 100%;
-    padding: var(--space-6);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--bg-elevated);
-    transition:
-      border-color 150ms ease,
-      transform 150ms ease;
-  }
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        height: 100%;
+        padding: var(--space-6);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg-elevated);
+        transition:
+            border-color 150ms ease,
+            transform 150ms ease;
+    }
 
-  .card:hover,
-  .card:focus-within {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
+    .card:hover,
+    .card:focus-within {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+    }
 
-  .meta {
-    display: flex;
-    gap: var(--space-3);
-    font-size: 0.75rem;
-    color: var(--fg-muted);
-    min-height: 1em;
-  }
+    .meta {
+        display: flex;
+        gap: var(--space-3);
+        font-size: 0.75rem;
+        color: var(--fg-muted);
+        min-height: 1em;
+    }
 
-  .draft {
-    color: var(--accent-secondary);
-  }
+    .draft {
+        color: var(--accent-secondary);
+    }
 
-  .title {
-    font-size: 1.0625rem;
-  }
+    .title {
+        font-size: 1.0625rem;
+    }
 
-  /* Make the whole card clickable while keeping a single link in the a11y tree. */
-  .title a {
-    color: var(--fg);
-    text-decoration: none;
-  }
+    /* Make the whole card clickable while keeping a single link in the a11y tree. */
+    .title a {
+        color: var(--fg);
+        text-decoration: none;
+    }
 
-  .title a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
+    .title a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
 
-  p {
-    font-size: 0.9375rem;
-    flex-grow: 1;
-  }
+    p {
+        font-size: 0.9375rem;
+        flex-grow: 1;
+    }
 </style>

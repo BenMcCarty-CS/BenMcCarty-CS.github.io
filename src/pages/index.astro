@@ -8,104 +8,104 @@ import { getPosts, getProjects } from '../utils/content';
 
 const projects = await getProjects();
 const featured = (
-  projects.some((p) => p.data.featured) ? projects.filter((p) => p.data.featured) : projects
+    projects.some((p) => p.data.featured) ? projects.filter((p) => p.data.featured) : projects
 ).slice(0, HOME.featuredProjects);
 const posts = (await getPosts()).slice(0, HOME.recentPosts);
 ---
 
 <BaseLayout description={PAGES.home.description}>
-  <section class="hero" aria-labelledby="hero-name">
-    <p class="prompt mono" aria-hidden="true">
-      ~$ whoami
-    </p>
-    <h1 id="hero-name">
-      {SITE.title}
-      <span class="cursor" aria-hidden="true"></span>
-    </h1>
-    <p class="tagline">{SITE.tagline}</p>
-    <SocialLinks />
-  </section>
-
-  {featured.length > 0 && (
-    <section class="section" aria-labelledby="featured-heading">
-      <h2 id="featured-heading" class="path-heading">
-        <a href="/projects/">
-          <span class="prefix">~/</span>projects
-        </a>
-      </h2>
-      <ul class="card-grid">
-        {featured.map((project) => (
-          <li>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
+    <section class="hero" aria-labelledby="hero-name">
+        <p class="prompt mono" aria-hidden="true">
+            ~$ whoami
+        </p>
+        <h1 id="hero-name">
+            {SITE.title}
+            <span class="cursor" aria-hidden="true"></span>
+        </h1>
+        <p class="tagline">{SITE.tagline}</p>
+        <SocialLinks />
     </section>
-  )}
 
-  {posts.length > 0 && (
-    <section class="section" aria-labelledby="posts-heading">
-      <h2 id="posts-heading" class="path-heading">
-        <a href="/blog/">
-          <span class="prefix">~/</span>blog
-        </a>
-      </h2>
-      {posts.map((post) => (
-        <PostListItem post={post} headingLevel="h3" />
-      ))}
-    </section>
-  )}
+    {featured.length > 0 && (
+        <section class="section" aria-labelledby="featured-heading">
+            <h2 id="featured-heading" class="path-heading">
+                <a href="/projects/">
+                    <span class="prefix">~/</span>projects
+                </a>
+            </h2>
+            <ul class="card-grid">
+                {featured.map((project) => (
+                    <li>
+                        <ProjectCard project={project} />
+                    </li>
+                ))}
+            </ul>
+        </section>
+    )}
+
+    {posts.length > 0 && (
+        <section class="section" aria-labelledby="posts-heading">
+            <h2 id="posts-heading" class="path-heading">
+                <a href="/blog/">
+                    <span class="prefix">~/</span>blog
+                </a>
+            </h2>
+            {posts.map((post) => (
+                <PostListItem post={post} headingLevel="h3" />
+            ))}
+        </section>
+    )}
 </BaseLayout>
 
 <style>
-  .hero {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding-bottom: var(--space-12);
-  }
-
-  .prompt {
-    color: var(--accent);
-    font-size: 0.9375rem;
-  }
-
-  h1 {
-    font-size: clamp(2.25rem, 6vw + 1rem, 3.5rem);
-  }
-
-  .cursor {
-    display: inline-block;
-    width: 0.55em;
-    height: 0.9em;
-    margin-left: 0.1em;
-    vertical-align: -0.05em;
-    background: var(--accent);
-    animation: blink 1.1s steps(1) infinite;
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
+    .hero {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        padding-bottom: var(--space-12);
     }
-  }
 
-  .tagline {
-    font-size: 1.125rem;
-    color: var(--fg-muted);
-    max-width: var(--prose-width);
-  }
+    .prompt {
+        color: var(--accent);
+        font-size: 0.9375rem;
+    }
 
-  .section {
-    padding-top: var(--space-12);
-  }
+    h1 {
+        font-size: clamp(2.25rem, 6vw + 1rem, 3.5rem);
+    }
 
-  .path-heading a {
-    color: var(--fg);
-    text-decoration: none;
-  }
+    .cursor {
+        display: inline-block;
+        width: 0.55em;
+        height: 0.9em;
+        margin-left: 0.1em;
+        vertical-align: -0.05em;
+        background: var(--accent);
+        animation: blink 1.1s steps(1) infinite;
+    }
 
-  .path-heading a:hover {
-    color: var(--accent);
-  }
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    .tagline {
+        font-size: 1.125rem;
+        color: var(--fg-muted);
+        max-width: var(--prose-width);
+    }
+
+    .section {
+        padding-top: var(--space-12);
+    }
+
+    .path-heading a {
+        color: var(--fg);
+        text-decoration: none;
+    }
+
+    .path-heading a:hover {
+        color: var(--accent);
+    }
 </style>

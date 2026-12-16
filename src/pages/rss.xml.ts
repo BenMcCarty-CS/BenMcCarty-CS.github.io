@@ -4,16 +4,16 @@ import { SITE } from '../site.config';
 import { getPosts } from '../utils/content';
 
 export async function GET(context: APIContext) {
-  const posts = await getPosts();
-  return rss({
-    title: SITE.title,
-    description: SITE.description,
-    site: context.site ?? SITE.url,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.pubDate,
-      link: `/blog/${post.id}/`,
-    })),
-  });
+    const posts = await getPosts();
+    return rss({
+        title: SITE.title,
+        description: SITE.description,
+        site: context.site ?? SITE.url,
+        items: posts.map((post) => ({
+            title: post.data.title,
+            description: post.data.description,
+            pubDate: post.data.pubDate,
+            link: `/blog/${post.id}/`,
+        })),
+    });
 }

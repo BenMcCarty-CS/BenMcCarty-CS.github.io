@@ -6,143 +6,143 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { PAGES } from '../site.config';
 
 const timelines: { id: string; title: string; entries: TimelineEntry[] }[] = [
-  { id: 'experience', title: 'experience', entries: experience },
-  { id: 'education', title: 'education', entries: education },
+    { id: 'experience', title: 'experience', entries: experience },
+    { id: 'education', title: 'education', entries: education },
 ];
 ---
 
 <BaseLayout title="About" description={PAGES.about.intro}>
-  <PageHeading title="about" intro={PAGES.about.intro} />
+    <PageHeading title="about" intro={PAGES.about.intro} />
 
-  <section class="section prose" aria-label="Bio">
-    <Bio />
-  </section>
-
-  {timelines
-    .filter((t) => t.entries.length > 0)
-    .map(({ id, title, entries }) => (
-      <section class="section" aria-labelledby={id}>
-        <h2 id={id} class="path-heading">
-          <span class="prefix">~/about/</span>
-          {title}
-        </h2>
-        <ol class="timeline">
-          {entries.map(({ title, org, location, period, points }) => (
-            <li>
-              <div class="entry-head">
-                <h3>
-                  {title} <span class="muted">@ {org}</span>
-                </h3>
-                <span class="period mono muted">{period}</span>
-              </div>
-              {location && <p class="muted location">{location}</p>}
-              {points && points.length > 0 && (
-                <ul>
-                  {points.map((point) => (
-                    <li>{point}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-    ))}
-
-  {skills.length > 0 && (
-    <section class="section" aria-labelledby="skills">
-      <h2 id="skills" class="path-heading">
-        <span class="prefix">~/about/</span>skills
-      </h2>
-      <dl class="skills">
-        {skills.map(({ label, items }) => (
-          <div>
-            <dt class="mono">{label}</dt>
-            <dd>{items.join(' · ')}</dd>
-          </div>
-        ))}
-      </dl>
+    <section class="section prose" aria-label="Bio">
+        <Bio />
     </section>
-  )}
+
+    {timelines
+        .filter((t) => t.entries.length > 0)
+        .map(({ id, title, entries }) => (
+            <section class="section" aria-labelledby={id}>
+                <h2 id={id} class="path-heading">
+                    <span class="prefix">~/about/</span>
+                    {title}
+                </h2>
+                <ol class="timeline">
+                    {entries.map(({ title, org, location, period, points }) => (
+                        <li>
+                            <div class="entry-head">
+                                <h3>
+                                    {title} <span class="muted">@ {org}</span>
+                                </h3>
+                                <span class="period mono muted">{period}</span>
+                            </div>
+                            {location && <p class="muted location">{location}</p>}
+                            {points && points.length > 0 && (
+                                <ul>
+                                    {points.map((point) => (
+                                        <li>{point}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </li>
+                    ))}
+                </ol>
+            </section>
+        ))}
+
+    {skills.length > 0 && (
+        <section class="section" aria-labelledby="skills">
+            <h2 id="skills" class="path-heading">
+                <span class="prefix">~/about/</span>skills
+            </h2>
+            <dl class="skills">
+                {skills.map(({ label, items }) => (
+                    <div>
+                        <dt class="mono">{label}</dt>
+                        <dd>{items.join(' · ')}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
+    )}
 </BaseLayout>
 
 <style>
-  .section + .section {
-    margin-top: var(--space-12);
-  }
-
-  .timeline {
-    display: grid;
-    gap: var(--space-6);
-    padding: 0 0 0 var(--space-6);
-    list-style: none;
-    border-left: 1px solid var(--border);
-  }
-
-  .timeline > li {
-    position: relative;
-  }
-
-  .timeline > li::before {
-    content: '';
-    position: absolute;
-    left: calc(-1 * var(--space-6) - 4.5px);
-    top: 0.55em;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .entry-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-  }
-
-  .entry-head h3 {
-    font-size: 1rem;
-  }
-
-  .period {
-    font-size: 0.8125rem;
-  }
-
-  .location {
-    font-size: 0.875rem;
-  }
-
-  .timeline ul {
-    margin-top: var(--space-2);
-    padding-left: var(--space-6);
-    font-size: 0.9375rem;
-  }
-
-  .skills {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .skills div {
-    display: grid;
-    grid-template-columns: minmax(8rem, 14rem) 1fr;
-    gap: var(--space-4);
-  }
-
-  .skills dt {
-    color: var(--accent-secondary);
-    font-size: 0.9375rem;
-  }
-
-  .skills dd {
-    margin: 0;
-  }
-
-  @media (max-width: 40rem) {
-    .skills div {
-      grid-template-columns: 1fr;
-      gap: 0;
+    .section + .section {
+        margin-top: var(--space-12);
     }
-  }
+
+    .timeline {
+        display: grid;
+        gap: var(--space-6);
+        padding: 0 0 0 var(--space-6);
+        list-style: none;
+        border-left: 1px solid var(--border);
+    }
+
+    .timeline > li {
+        position: relative;
+    }
+
+    .timeline > li::before {
+        content: '';
+        position: absolute;
+        left: calc(-1 * var(--space-6) - 4.5px);
+        top: 0.55em;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+
+    .entry-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-1) var(--space-4);
+    }
+
+    .entry-head h3 {
+        font-size: 1rem;
+    }
+
+    .period {
+        font-size: 0.8125rem;
+    }
+
+    .location {
+        font-size: 0.875rem;
+    }
+
+    .timeline ul {
+        margin-top: var(--space-2);
+        padding-left: var(--space-6);
+        font-size: 0.9375rem;
+    }
+
+    .skills {
+        display: grid;
+        gap: var(--space-3);
+    }
+
+    .skills div {
+        display: grid;
+        grid-template-columns: minmax(8rem, 14rem) 1fr;
+        gap: var(--space-4);
+    }
+
+    .skills dt {
+        color: var(--accent-secondary);
+        font-size: 0.9375rem;
+    }
+
+    .skills dd {
+        margin: 0;
+    }
+
+    @media (max-width: 40rem) {
+        .skills div {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
 </style>

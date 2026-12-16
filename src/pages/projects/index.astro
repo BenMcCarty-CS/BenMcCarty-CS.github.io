@@ -9,16 +9,16 @@ const projects = await getProjects();
 ---
 
 <BaseLayout title="Projects" description={PAGES.projects.intro}>
-  <PageHeading title="projects" intro={PAGES.projects.intro} />
-  {projects.length > 0 ? (
-    <ul class="card-grid">
-      {projects.map((project) => (
-        <li>
-          <ProjectCard project={project} headingLevel="h2" />
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <p class="muted">{PAGES.projects.empty}</p>
-  )}
+    <PageHeading title="projects" intro={PAGES.projects.intro} />
+    {projects.length > 0 ? (
+        <ul class="card-grid">
+            {projects.map((project) => (
+                <li>
+                    <ProjectCard project={project} headingLevel="h2" />
+                </li>
+            ))}
+        </ul>
+    ) : (
+        <p class="muted">{PAGES.projects.empty}</p>
+    )}
 </BaseLayout>

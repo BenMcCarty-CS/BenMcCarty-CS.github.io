@@ -6,41 +6,41 @@ const isExternal = (href: string) => href.startsWith('http');
 ---
 
 <ul class="social-links">
-  {links.map(({ label, href }) => (
-    <li>
-      <a
-        href={href}
-        {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        {label}
-      </a>
-    </li>
-  ))}
-  {RESUME.enabled && (
-    <li>
-      <a href={RESUME.href}>{RESUME.label}</a>
-    </li>
-  )}
+    {links.map(({ label, href }) => (
+        <li>
+            <a
+                href={href}
+                {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+                {label}
+            </a>
+        </li>
+    ))}
+    {RESUME.enabled && (
+        <li>
+            <a href={RESUME.href}>{RESUME.label}</a>
+        </li>
+    )}
 </ul>
 
 <style>
-  .social-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-    padding: 0;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 0.9375rem;
-  }
+    .social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-6);
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 0.9375rem;
+    }
 
-  a::before {
-    content: '[';
-    color: var(--fg-muted);
-  }
+    a::before {
+        content: '[';
+        color: var(--fg-muted);
+    }
 
-  a::after {
-    content: ']';
-    color: var(--fg-muted);
-  }
+    a::after {
+        content: ']';
+        color: var(--fg-muted);
+    }
 </style>

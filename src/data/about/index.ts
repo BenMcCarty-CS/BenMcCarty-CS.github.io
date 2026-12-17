@@ -34,9 +34,22 @@ export const experience: TimelineEntry[] = [
         title: 'Undergraduate Research Assistant',
         org: 'Pattern Analysis Laboratory',
         period: 'Nov 2026 - Present',
-        points: ['Develop an agentic pipeline to support multiomics data for use in PostgreSQL'],
+        points: [
+            'Develop an agentic pipeline to support multiomics data for use in PostgreSQL',
+            'Identify, research, and review datasets for usability, alignment with research goal, and potential issues',
+            'Contribute methods to convert datasets into standardized use in PostgreSQL database',
+        ],
     },
-    // TODO: Add UTA Job
+    {
+        title: 'Undergraduate Teaching Assistant',
+        org: 'Colorado State University',
+        period: 'Fall 2026',
+        points: [
+            'Hold office hours to assist students with lab projects',
+            'Review assignment descriptions for clarity',
+            'Grade student assignments for logic and correctness',
+        ],
+    },
 ];
 
 // TODO: Add skills

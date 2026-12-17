@@ -19,20 +19,25 @@ export interface SkillGroup {
 
 export const education: TimelineEntry[] = [
     {
-        title: 'TODO: degree',
-        org: 'TODO: school',
-        period: 'TODO: dates',
-        points: ['TODO: detail (e.g. concentration, relevant coursework)'],
+        title: 'Computer Science B.S.',
+        org: 'Colorado State University',
+        period: 'Aug 2023 - May 2027',
+        points: [
+            'Concentration: Software Engineering',
+            'Current Classes: Big Data, Empirical Software Engineering, Systems Security, Machine Learning',
+        ],
     },
 ];
 
 export const experience: TimelineEntry[] = [
     {
-        title: 'TODO: role',
-        org: 'TODO: organization',
-        period: 'TODO: dates',
-        points: ['TODO: what you did'],
+        title: 'Undergraduate Research Assistant',
+        org: 'Pattern Analysis Laboratory',
+        period: 'Nov 2026 - Present',
+        points: ['Develop an agentic pipeline to support multiomics data for use in PostgreSQL'],
     },
+    // TODO: Add UTA Job
 ];
 
+// TODO: Add skills
 export const skills: SkillGroup[] = [{ label: 'TODO: group', items: ['TODO', 'TODO'] }];

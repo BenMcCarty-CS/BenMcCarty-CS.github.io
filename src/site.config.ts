@@ -8,9 +8,9 @@ export const SITE = {
     title: 'Ben McCarty',
     author: 'Ben McCarty',
     /** Used for <meta name="description"> and link previews (LinkedIn, Slack, etc.). */
-    description: 'TODO: one-sentence site description for search engines and link previews',
+    description: 'Senior CS Student in Colorado',
     /** Shown under your name on the home page. */
-    tagline: 'TODO: short tagline shown under your name',
+    tagline: 'Code is made to fix problems. I like fixing problems. Seems simple.',
     locale: 'en-US',
 } as const;
 
@@ -35,14 +35,15 @@ export interface SocialLink {
 /** Links shown in the footer and on the home page. Entries with an empty href are hidden. */
 export const SOCIALS: SocialLink[] = [
     { label: 'GitHub', href: 'https://github.com/BenMcCarty-CS' },
-    { label: 'LinkedIn', href: '' }, // TODO: add your LinkedIn profile URL
-    { label: 'Email', href: '' }, // TODO: e.g. 'mailto:you@example.com' (it will be public)
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/benjamin-mccarty-cs/' },
+    //{ label: 'Email', href: '' }, // TODO: e.g. 'mailto:you@example.com' (it will be public)
 ];
 
 /**
  * Résumé download. Drop the PDF at public/resume.pdf, then set enabled to true.
  * Consider removing your phone number from the public copy.
  */
+// TODO: Add resume
 export const RESUME = {
     enabled: false,
     href: '/resume.pdf',
@@ -55,21 +56,21 @@ export const PAGES = {
         description: SITE.description,
     },
     blog: {
-        intro: 'TODO: one-line intro for the blog page',
-        empty: 'TODO: message shown when there are no posts yet',
+        intro: 'I have thoughts about things and write them down',
+        empty: "I either don't know how to write or something went wrong",
     },
     projects: {
-        intro: 'TODO: one-line intro for the projects page',
-        empty: 'TODO: message shown when there are no projects yet',
+        intro: 'I made and did some things',
+        empty: "Something went wrong, I've definitely made things",
     },
     setup: {
-        intro: 'TODO: one-line intro for the setup page',
+        intro: 'What am I using?',
     },
     about: {
-        intro: 'TODO: one-line intro for the about page',
+        intro: "Hello! If you want to learn more about me you're in the right spot",
     },
     notFound: {
-        message: 'TODO: message for the 404 page',
+        message: 'I messed up bad somewhere',
     },
 } as const;
 

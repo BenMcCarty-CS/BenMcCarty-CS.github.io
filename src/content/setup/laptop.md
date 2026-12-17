@@ -1,5 +1,5 @@
 ---
-name: 'Lenovo ThinkPad '
+name: 'Lenovo ThinkPad X1 Carbon Gen 9'
 kind: laptop
 order: 1
 # image: ./laptop.jpg   # put the photo next to this file

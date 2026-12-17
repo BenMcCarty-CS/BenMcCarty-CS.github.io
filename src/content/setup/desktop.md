@@ -7,12 +7,12 @@ order: 2
 specs:
     - { label: 'OS', value: 'Windows 11/CachyOS' }
     - { label: 'CPU', value: 'AMD Ryzen 7 9850X3D' }
-    - { label: 'GPU0', value: 'MSI Ventus GeForce RTX 3080 12 GB LHR' }
+    - { label: 'GPU0', value: 'MSI Ventus GeForce RTX 3080 12 GB OC LHR' }
     - { label: 'GPU1', value: 'AMD Radeon RX 590' }
     - { label: 'RAM', value: '32 GB DDR5 6000 MT/S' }
     - { label: 'MOBO', value: 'MSI PRO X870E-P WIFI' }
     - { label: 'Storage', value: '1.5 TB NVME SSD and 1.1 TB SATA SSD' }
-    - { label: 'Display', value: '2K 180Hz Samsung Odyssey' }
+    - { label: 'Display', value: '2K 180Hz OLED Samsung Odyssey' }
 ---
 
 Shoutout my girlfriend for the monitor  

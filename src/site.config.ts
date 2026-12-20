@@ -10,7 +10,8 @@ export const SITE = {
     /** Used for <meta name="description"> and link previews (LinkedIn, Slack, etc.). */
     description: 'Senior CS Student in Colorado',
     /** Shown under your name on the home page. */
-    tagline: 'Code is made to fix problems. I like fixing problems. I like writing code.',
+    tagline:
+        'Code is made to fix problems. I like fixing problems. I like writing code. Seems pretty straightforward',
     locale: 'en-US',
 } as const;
 

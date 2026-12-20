@@ -24,7 +24,8 @@ export const education: TimelineEntry[] = [
         period: 'Aug 2023 - May 2027',
         points: [
             'Concentration: Software Engineering',
-            'Current Classes: Big Data, Empirical Software Engineering, Systems Security, Machine Learning',
+            'Current Classes: Software Testing, System Analysis and Design, Software Testing, Database Systems, Distributed Systems, Project Management',
+            'Relevant Coursework: Software Engineering, Empirical Software Engineering, Systems Security, Big Data, Modern Web Applications, Data Structures, Algorithms, Machine Learning, Operating Systems, Linear Algebra, Software Development',
         ],
     },
 ];
@@ -53,4 +54,38 @@ export const experience: TimelineEntry[] = [
 ];
 
 // TODO: Add skills
-export const skills: SkillGroup[] = [{ label: 'TODO: group', items: ['TODO', 'TODO'] }];
+export const skills: SkillGroup[] = [
+    {
+        label: 'Languages',
+        items: ['Java', 'Python', 'C++', 'C', 'SQL', 'Type/JavaScript', 'PHP', 'CSS', 'PHP'],
+    },
+    {
+        label: 'Frameworks & Databases',
+        items: ['PostgreSQL', 'Spring Boot', 'Axum', 'clap', 'MariaDB', 'MongoDB', 'Astro'],
+    },
+    {
+        label: 'Developer Tools',
+        items: [
+            'Git',
+            'GitHub (Version Control, Pages, Actions)',
+            'AWS (SageMaker, EC2, S3), Postman, Jupyter',
+            'Bash and Shell Scripting',
+        ],
+    },
+    {
+        label: 'Operating Systems',
+        items: ['Windows', 'Arch', 'Debian', 'Ubuntu', 'Fedora'],
+    },
+    {
+        label: 'libraries',
+        items: [
+            'numpy',
+            'matplotlib',
+            'Apache Spark',
+            'Hadoop',
+            'Scikit-learn',
+            'Spark SQL',
+            'pandas',
+        ],
+    },
+];

@@ -70,6 +70,7 @@ export const skills: SkillGroup[] = [
             'GitHub (Version Control, Pages, Actions)',
             'AWS (SageMaker, EC2, S3), Postman, Jupyter',
             'Bash and Shell Scripting',
+            'AI-Assited Development',
         ],
     },
     {
@@ -81,7 +82,7 @@ export const skills: SkillGroup[] = [
         items: [
             'numpy',
             'matplotlib',
-            'Apache Spark',
+            'Apache Spark/PySpark',
             'Hadoop',
             'Scikit-learn',
             'Spark SQL',

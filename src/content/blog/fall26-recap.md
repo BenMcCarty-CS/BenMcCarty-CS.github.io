@@ -3,7 +3,7 @@ title: 'Fall 2026 Semester Recap'
 description: 'What I learned and what happened this semester'
 pubDate: 2026-12-19
 tags: ['reflection', 'school', 'personal']
-draft: true
+draft: false
 ---
 
 # Semester in Review

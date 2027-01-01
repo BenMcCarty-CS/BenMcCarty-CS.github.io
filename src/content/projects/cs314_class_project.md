@@ -1,7 +1,7 @@
 ---
 title: 'Trip Planner API App'
 description: 'Java RESTful API in Java'
-tech: ['java', 'agile-development', 'rest-apis', 'databases', 'server']
+tech: ['java', 'agile-development', 'software-engineering', 'rest-apis', 'databases', 'server']
 kind: class # personal | class | hackathon | research | work
 date: 2026-05-20
 featured: false
